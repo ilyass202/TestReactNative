@@ -11,14 +11,14 @@ const Layout = ()=>{
     return (
        <Tabs
        screenOptions={{
-        tabBarActiveTintColor:"#eff0f2ff",
+        tabBarActiveTintColor: "#007bff",
         headerShown: false,
-        tabBarStyle:{
+        tabBarStyle: {
            backgroundColor: '#fff',
-           borderTopWidth: 1,
-           borderTopColor: '#e5e5e5',
+           borderTopWidth: 2,
         }
-       }} 
+       }}
+       initialRouteName="wishlist"
        >
         <Tabs.Screen name="wishlist"
         options={{
@@ -26,33 +26,33 @@ const Layout = ()=>{
             headerShown: false,
             tabBarIcon: ()=>(<TabBarIcon icon={images.heart} />)
         }}/>
-        
+
         <Tabs.Screen name="offers"
         options={{
-            title: "offres",
+            title: "Offres",
             headerShown: false,
-            tabBarIcon: ()=>(<TabBarIcon icon={images.heart} />)
+            tabBarIcon: ()=>(<TabBarIcon icon={images.bag} />)
         }}/>
-        
+
         <Tabs.Screen name="purchases"
         options={{
             title: "Achats",
             headerShown: false,
-            tabBarIcon: ()=>(<TabBarIcon icon={images.heart} />)
+            tabBarIcon: ()=>(<TabBarIcon icon={images.star} />)
         }}/>
-        
+
         <Tabs.Screen name="notifications"
         options={{
             title: "Notifications",
             headerShown: false,
-            tabBarIcon: ()=>(<TabBarIcon icon={images.heart} />)
+            tabBarIcon: ()=>(<TabBarIcon icon={images.notification} />)
         }}/>
-        
+
         <Tabs.Screen name="Profile"
         options={{
-            title: "profile",
+            title: "Profile",
             headerShown: false,
-            tabBarIcon: ()=>(<TabBarIcon icon={images.heart} />)
+            tabBarIcon: ()=>(<TabBarIcon icon={images.profile} />)
         }}/>
        </Tabs>
     )
