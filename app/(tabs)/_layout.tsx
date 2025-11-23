@@ -11,7 +11,7 @@ const Layout = ()=>{
     return (
        <Tabs
        screenOptions={{
-        tabBarActiveTintColor: "#007bff",
+        tabBarActiveTintColor: "#000000ff",
         headerShown: false,
         tabBarStyle: {
            backgroundColor: '#fff',

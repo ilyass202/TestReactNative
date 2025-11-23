@@ -1,5 +1,4 @@
 module.exports = {
-  // NOTE: Update this to include the paths to all files that contain Nativewind classes.
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
@@ -16,9 +15,9 @@ module.exports = {
           900: "#111111",
         },
         red: {
-          500: "#EF4444",   // rouge standard (cœur rempli)
-          600: "#DC2626",   // rouge plus foncé au hover
-          100: "#FEE2E2",   // fond très clair quand liké
+          500: "#EF4444",  
+          600: "#DC2626",   
+          100: "#FEE2E2",  
         }
       }
     },
