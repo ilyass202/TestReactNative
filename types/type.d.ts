@@ -28,5 +28,5 @@ declare interface Commercant{
     id: number;
     nom: string;
     url_image: string;
-    favoris: Array<{likedAt : string}>
+    favoris: Array<{liked_at : string}>
 }

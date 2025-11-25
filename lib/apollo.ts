@@ -1,7 +1,7 @@
 // src/lib/apollo.ts
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
 
-const HASURA_URL = "https://hasuradepoly-production.up.railway.app/";
+const HASURA_URL = "https://hasuradepoly-production.up.railway.app/v1/graphql";
 const HASURA_SECRET = "ilyassAshraf";
 
 export const client = new ApolloClient({

@@ -11,7 +11,6 @@ export default function RootLayout() {
     <ApolloProvider client={client}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="index" options={{ headerShown: false }} />
       </Stack>
     </ApolloProvider>
   );
