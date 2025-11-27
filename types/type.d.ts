@@ -10,7 +10,7 @@ declare interface searchProps extends TextInputProps{
 }
 
 declare interface Category{
-    id: number;
+    id: number | null;
     nom: string;
 }
 declare interface CategoriesData{

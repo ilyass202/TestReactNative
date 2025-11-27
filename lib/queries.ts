@@ -24,8 +24,9 @@ export const Get_COMMERCANTS = gql`
 
 export const LIKE = gql`
   mutation likeCommercant($commercant_id: Int!) {
-    insert_user_favoris(
-      object: { commercant_id: $commercantId, user_id: "11111111-1111-1111-1111-111111111111" }
+    insert_user_favoris_one(
+      object: { commercant_id: $commercant_id, user_id: "11111111-1111-1111-1111-111111111111" }
+      on_conflict: { constraint: user_favoris_pkey, update_columns: liked_at }
     ) {
       liked_at
     }

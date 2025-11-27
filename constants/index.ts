@@ -6,6 +6,7 @@ import profile from "@/icons/Profile.png";
 import Search from "@/icons/Search.png";
 import star from "@/icons/Star.png";
 import store from "@/icons/Store.png";
+import fullHeart from "@/icons/fullHeart.jpeg";
 
 export const images ={
     notification,
@@ -14,5 +15,6 @@ export const images ={
     bag,
     store,
     heart,
-    star
+    star,
+    fullHeart
 }

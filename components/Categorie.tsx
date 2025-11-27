@@ -1,5 +1,5 @@
 import { Categorie } from "@/lib/queries";
-import { CategoriesData, CategoryFilter } from "@/types/type";
+import { CategoriesData, Category, CategoryFilter } from "@/types/type";
 import { useQuery } from "@apollo/client/react";
 import { useEffect } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
@@ -13,7 +13,11 @@ const Categories = ({ category }: { category: CategoryFilter }) => {
   useEffect(() => {
     console.log('[Categories] loading=', loading, 'error=', error, 'data=', data);
   }, [loading, error, data]);
-
+   const all = [
+    {id: null, 
+    nom: "Tout"},
+    ...(data?.Categories || [])
+    ]
   if (loading) return <ActivityIndicator size="large" color="black" />;
   if (error)
     return (
@@ -21,12 +25,12 @@ const Categories = ({ category }: { category: CategoryFilter }) => {
         <Text>Erreur lors du chargement des catégories</Text>
       </View>
     );
-
+  
   return (
     <View className="bg-white w-full gap-3 py-4">
       <FlatList
-        data={data?.Categories || []}
-        renderItem={({ item }) => (
+        data={all}
+        renderItem={({ item} : {item: Category}) => (
           <CategoryList
             category={item}
             isSelected={category.categoryId === item.id}

@@ -12,9 +12,9 @@ const CommercantListView: React.FC = () => {
   const variables =
     selectedCategory != null
       ? { where: { categorie_id: { _eq: selectedCategory } } }
-      : undefined;
+      : {};
 
-  const { data, loading, error } = useQuery<CommercantsData>(Get_COMMERCANTS, { variables });
+  const { data, loading, error, refetch } = useQuery<CommercantsData>(Get_COMMERCANTS, { variables });
 
   const category: CategoryFilter = {
     categoryId: selectedCategory,
@@ -48,9 +48,11 @@ const CommercantListView: React.FC = () => {
 
       <FlatList
         data={(data?.Commercants || []) as CommercantType[]}
-        renderItem={({ item }) => <CommercantCard commercant={item} />}
+        renderItem={({ item }) => <CommercantCard commercant={item} refetch={refetch} />}
         contentContainerStyle={{ padding: 5, marginBottom: 10 }}
         keyExtractor={(item) => String(item.id)}
+        onRefresh={refetch}
+        refreshing={loading}
       />
     </View>
   );
